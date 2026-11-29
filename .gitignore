@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated outputs: anyone can recreate these by running the code
+figures/*
+results/*
+poster/*
+data/raw/*
+data/processed/*
+
+# ...but keep the empty folders in the repo
+!figures/.gitkeep
+!results/.gitkeep
+!poster/.gitkeep
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Visual Studio
+.vs/
+*.vsidx
+*.suo
+*.user
+bin/
+obj/
