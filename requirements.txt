@@ -1,0 +1,9 @@
+numpy
+scipy
+matplotlib
+astropy
+lightkurve
+qrcode[pil]
+# Optional (reference checks only; the code runs without them):
+# batman-package   -> compares your light curve to a published transit model
+# astroquery       -> fetches planet parameters from the NASA Exoplanet Archive

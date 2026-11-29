@@ -1,0 +1,21 @@
+{
+  "config": {
+    "ms": 1.0,
+    "m1_mjup": 1.0,
+    "a1_au": 0.05,
+    "m2_mjup": 1.0,
+    "period_ratio": 2.05,
+    "n_orbits": 100,
+    "steps_per_orbit": 500,
+    "rs_rsun": 1.0,
+    "rp_rjup": 1.0,
+    "incl_deg": 90.0
+  },
+  "inner_period_days_nominal": 4.08167144723765,
+  "inner_period_days_fitted": 4.079294295742257,
+  "outer_semi_major_axis_au": 0.0806874353630041,
+  "n_transits": 101,
+  "ttv_amplitude_minutes": 125.08841621276247,
+  "control_max_abs_minutes": 3.390152414795011e-05,
+  "energy_error_of_run": 2.33583493169931e-06
+}
