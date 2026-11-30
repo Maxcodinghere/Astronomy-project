@@ -30,3 +30,13 @@ data/processed/*
 *.user
 bin/
 obj/
+# Old broken virtual environment
+env/
+
+# Private / local settings: never upload
+.env
+*.env
+*.key
+*.pem
+credentials*.json
+secrets*
