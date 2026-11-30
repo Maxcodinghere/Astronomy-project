@@ -1,21 +1,9 @@
-"""
-07_summary_and_qr.py  ->  results/part_J_tables.md  and  poster/qr_*.png
-
-Collects every number from the results/*.json files into copy-paste tables
-(for your Data and Results Log and for poster table T1), and makes QR codes.
-
-  python 07_summary_and_qr.py
-  python 07_summary_and_qr.py --synthetic            (summary of the FAKE practice run)
-  python 07_summary_and_qr.py --link simulation=https://... --link code=https://...
-"""
 from _common import *
 import argparse
 import config as C
 
-
 def pct(a, b):
     return "" if (a in (None, 0) or b is None) else f"{100 * (b - a) / a:+.2f}"
-
 
 def main():
     ap = argparse.ArgumentParser()
@@ -125,7 +113,6 @@ def main():
             p = C.POSTER / f"qr_{name}.png"
             img.save(p)
             print("saved", p, "->", url)
-
 
 if __name__ == "__main__":
     main()

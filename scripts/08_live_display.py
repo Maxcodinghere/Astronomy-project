@@ -1,13 +1,3 @@
-"""
-08_live_display.py  -  the interactive simulation to show next to the poster.
-
-  python 08_live_display.py                 opens the window (animated orbit + growing light curve)
-  python 08_live_display.py --save-frame    saves poster/live_display_frame.png and exits (no window)
-
-Sliders: planet mass, planet size (Rp/Rs), inclination. The orbit is re-simulated
-with the leapfrog N-body code each time you move a slider.
-Close the window to quit. Test it on the exact laptop you will use.
-"""
 from _common import *
 import sys
 import numpy as np
@@ -29,7 +19,6 @@ P_yr = T["period_days"] / C.DAY_PER_YEAR
 RS = T["rs_rsun"] * C.RSUN_AU
 STEPS = 600
 
-
 def simulate(mp_mjup, k, incl):
     mp = mp_mjup * C.MJUP_MSUN
     a = kepler_a(T["ms_msun"] + mp, P_yr)
@@ -37,7 +26,6 @@ def simulate(mp_mjup, k, incl):
     r = run(leapfrog, m, pos, vel, P_yr / STEPS, STEPS, energy_every=10 ** 9)
     fl = light_curve(r["pos"], RS, k * RS, T["u1"], T["u2"])
     return r["pos"], fl, a
-
 
 state = {}
 fig = plt.figure(figsize=(12, 7.5))
@@ -56,7 +44,6 @@ s_m = Slider(fig.add_axes([0.2, 0.22, 0.6, 0.03]), "Planet mass (Mjup)", 0.1, 15
 s_k = Slider(fig.add_axes([0.2, 0.15, 0.6, 0.03]), "Rp / Rs", 0.03, 0.25, valinit=T["k"])
 s_i = Slider(fig.add_axes([0.2, 0.08, 0.6, 0.03]), "Inclination (deg)", 80, 90, valinit=min(T["incl_deg"], 90))
 
-
 def rebuild(_=None):
     pos, fl, a = simulate(s_m.val, s_k.val, s_i.val)
     state.update(pos=pos, fl=fl, a=a)
@@ -68,7 +55,6 @@ def rebuild(_=None):
     ax_l.set_ylim(min(fl.min(), 1 - 1e-4) - 0.002, 1.003)
     lc_line.set_data([], [])
 
-
 def frame(i):
     i = i % STEPS
     pos, fl = state["pos"], state["fl"]
@@ -76,7 +62,6 @@ def frame(i):
     x = np.arange(i + 1) / STEPS
     lc_line.set_data(x, fl[: i + 1]); dot.set_data([x[-1]], [fl[i]])
     return star, planet, lc_line, dot
-
 
 rebuild()
 for s in (s_m, s_k, s_i):

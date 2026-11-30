@@ -1,8 +1,3 @@
-"""
-06_make_schematics.py  ->  S1 transit schematic, S2 orbit geometry, S3 code flowchart,
-                           S4 hero image (to-scale orbit + light curve)
-These are explanatory diagrams. S1/S2 are drawn by us, so no citation is needed.
-"""
 from _common import *
 import numpy as np
 import matplotlib.pyplot as plt
@@ -11,7 +6,6 @@ import config as C
 from src.nbody import make_system, run, leapfrog, kepler_a
 from src.lightcurve import transit_flux, light_curve, transit_duration
 from src.plotting import setup_style, save
-
 
 def s1():
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 7), gridspec_kw=dict(height_ratios=[1, 1.5]))
@@ -36,11 +30,9 @@ def s1():
                 arrowprops=dict(arrowstyle="->", lw=1.5))
     save(fig, C.FIG / "S1_transit_schematic.png")
 
-
 def s2():
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 6), gridspec_kw=dict(width_ratios=[1.2, 1]))
-    # side view
-    inc = np.radians(78)                      # drawn tilt (illustrative)
+    inc = np.radians(78)
     delta = np.pi / 2 - inc
     a1.add_patch(Circle((0, 0), 0.35, color="#FFD43B", zorder=3))
     L = 2.2
@@ -61,7 +53,6 @@ def s2():
     a1.text(0.8, 0.25, "a", fontsize=20, fontweight="bold")
     a1.set_xlim(-2.6, 4.6); a1.set_ylim(-1.5, 2.2); a1.set_aspect("equal"); a1.axis("off")
     a1.set_title("Side view", fontsize=20)
-    # sky view
     a2.add_patch(Circle((0, 0), 1, color="#FFD43B"))
     b = 0.45
     a2.plot([-1.8, 1.8], [-b, -b], color=C.COL_SIM, lw=3)
@@ -75,7 +66,6 @@ def s2():
     a2.set_xlim(-1.9, 1.9); a2.set_ylim(-1.5, 1.4); a2.set_aspect("equal"); a2.axis("off")
     a2.set_title("As the observer sees it", fontsize=20)
     save(fig, C.FIG / "S2_orbit_geometry.png")
-
 
 def s3():
     fig, ax = plt.subplots(figsize=(14, 7.5))
@@ -104,7 +94,6 @@ def s3():
         ax.add_patch(FancyArrowPatch((x, 2.55), (x - 0.4, 2.55), **arr))
     save(fig, C.FIG / "S3_code_flowchart.png")
 
-
 def s4():
     T = C.get_target(None)
     P_yr = T["period_days"] / C.DAY_PER_YEAR
@@ -117,7 +106,7 @@ def s4():
     fl = light_curve(r["pos"], rs, T["k"] * rs, T["u1"], T["u2"])
     P = T["period_days"]
     tp = r["t"] * C.DAY_PER_YEAR
-    j = int(np.argmin(np.abs(tp - 0.18 / (2 * np.pi) * P)))        # a moment just before mid-transit
+    j = int(np.argmin(np.abs(tp - 0.18 / (2 * np.pi) * P)))
     i_mid = int(np.argmin(np.where(r["pos"][:, 1, 0] > 0, np.abs(r["pos"][:, 1, 1] - r["pos"][:, 0, 1]), 9)))
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(14, 6), gridspec_kw=dict(width_ratios=[1, 1.25]))
     th = np.linspace(0, 2 * np.pi, 300)
@@ -138,7 +127,6 @@ def s4():
     a2.set_xlim(-6, 6)
     fig.subplots_adjust(wspace=0.35)
     save(fig, C.FIG / "S4_hero_orbit_and_lightcurve.png")
-
 
 if __name__ == "__main__":
     parse_args("Make explanatory diagrams")

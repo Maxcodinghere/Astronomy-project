@@ -1,17 +1,6 @@
-"""
-00_fetch_archive_params.py   (OPTIONAL - needs internet + astroquery)
-
-Fetch the planet/star numbers for your target from the NASA Exoplanet Archive and
-save them to data/target_overrides.json, which config.get_target() then uses.
-If this fails, just type the numbers into config.TARGETS by hand from the website.
-Either way: record the reference (paper) for every value in your results log.
-
-NOTE: this script could not be tested offline when the project was written.
-"""
 from _common import *
 from config import get_target, DATA_RAW
 import json
-
 
 def main():
     args = parse_args("Fetch parameters from the NASA Exoplanet Archive")
@@ -41,7 +30,6 @@ def main():
     path.write_text(json.dumps(allv, indent=2))
     (DATA_RAW / f"{t['key']}_archive_row.txt").write_text(str(row))
     print("saved", path)
-
 
 if __name__ == "__main__":
     main()

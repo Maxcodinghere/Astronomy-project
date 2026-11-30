@@ -1,20 +1,7 @@
-"""
-run_all.py  -  run the whole project in order.
-
-  python run_all.py --synthetic     test everything offline with FAKE practice data
-  python run_all.py                 real run (needs internet for the TESS download)
-  python run_all.py --archive       also fetch parameters from the NASA Exoplanet Archive first
-  python run_all.py --target wasp121
-
-Each step is a separate script in scripts/ and can also be run on its own.
-"""
-
 import argparse
 import subprocess
 import sys
 from pathlib import Path
-
-
 
 ROOT = Path(__file__).resolve().parent
 ap = argparse.ArgumentParser()

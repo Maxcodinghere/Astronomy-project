@@ -1,12 +1,3 @@
-"""
-02_validate_lightcurve.py  ->  figures L1, L2 and results/lightcurve_validation.json
-
-Checks the light-curve code three ways:
-  1. depth with no limb darkening  ==  (Rp/Rs)^2
-  2. N-body light curve  vs  analytic circular-orbit curve (no n-body code)
-  3. (if installed) vs the published `batman` transit model
-L1: our curve vs reference + difference.   L2: with vs without limb darkening.
-"""
 from _common import *
 import numpy as np
 import matplotlib.pyplot as plt
@@ -14,7 +5,6 @@ import config as C
 from src.nbody import make_system, run, leapfrog, kepler_a
 from src.lightcurve import light_curve, analytic_curve, transit_duration, impact_parameter
 from src.plotting import setup_style, save
-
 
 def nbody_curve(target, u1, u2, steps=C.FIT_STEPS_PER_ORBIT):
     P_yr = target["period_days"] / C.DAY_PER_YEAR
@@ -26,7 +16,6 @@ def nbody_curve(target, u1, u2, steps=C.FIT_STEPS_PER_ORBIT):
     t_days = r["t"] * C.DAY_PER_YEAR
     return t_days, light_curve(r["pos"], rs_au, target["k"] * rs_au, u1, u2), a / rs_au
 
-
 def main():
     args = parse_args("Validate the light-curve code")
     T = C.get_target(args.target)
@@ -34,7 +23,6 @@ def main():
     P, k = T["period_days"], T["k"]
     t, f_ld, a_rs = nbody_curve(T, T["u1"], T["u2"])
     _, f_0, _ = nbody_curve(T, 0.0, 0.0)
-    # centre the transit at t = 0 (time wraps around the orbit)
     ph = ((t + P / 2) % P) - P / 2
     o = np.argsort(ph)
     ph, f_ld, f_0 = ph[o], f_ld[o], f_0[o]
@@ -67,7 +55,6 @@ def main():
 
     zoom = np.abs(ph) < 0.75 * transit_duration(P, k, a_rs, T["incl_deg"])
     x = ph[zoom] * 24
-    # ---- L1 ----
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(9, 8), sharex=True, gridspec_kw=dict(height_ratios=[3, 1.3]))
     a1.plot(x, f_ld[zoom], color=C.COL_SIM, label="Our N-body light curve")
     a1.plot(x, ref[zoom], "--", color=C.COL_REF, label="Analytic circular orbit")
@@ -83,7 +70,6 @@ def main():
     a2.set_xlabel("Time from mid-transit (hours)")
     a2.set_ylabel("Difference (ppm)")
     save(fig, C.FIG / "L1_lightcurve_validation.png")
-    # ---- L2 ----
     fig, ax = plt.subplots(figsize=(9, 6))
     ax.plot(x, f_0[zoom], color=C.COL_GREY, label="No limb darkening")
     ax.plot(x, f_ld[zoom], color=C.COL_SIM, label=f"Limb darkening (u1={T['u1']}, u2={T['u2']})")
@@ -92,7 +78,6 @@ def main():
     ax.legend(frameon=False)
     save(fig, C.FIG / "L2_limb_darkening.png")
     save_json(C.RES / "lightcurve_validation.json", out)
-
 
 if __name__ == "__main__":
     main()

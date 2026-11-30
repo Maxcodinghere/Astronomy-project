@@ -1,20 +1,9 @@
-"""
-05_ttv_demo.py  ->  figure M1 and results/ttv_results.json
-
-HYPOTHETICAL two-planet system (see config.TTV): a second planet near a 2:1
-period ratio tugs on the inner planet, so its transits are not perfectly on schedule.
-We measure every mid-transit time, fit a straight line (constant period), and plot
-what is left over: observed minus calculated (O-C), in minutes.
-Control run: same system with the second planet's mass set to zero.
-Label this clearly as a made-up system on the poster.
-"""
 from _common import *
 import numpy as np
 import matplotlib.pyplot as plt
 import config as C
 from src.ttv import simulate_ttv, observed_minus_calculated
 from src.plotting import setup_style, save
-
 
 def main():
     parse_args("Transit timing variation demonstration")
@@ -42,7 +31,6 @@ def main():
     ax.set_title("Hypothetical system")
     save(fig, C.FIG / "M1_ttv.png")
     save_json(C.RES / "ttv_results.json", out)
-
 
 if __name__ == "__main__":
     main()

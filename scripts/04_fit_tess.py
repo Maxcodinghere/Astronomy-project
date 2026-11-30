@@ -1,11 +1,3 @@
-"""
-04_fit_tess.py  ->  figures R1, R2, results/fit_results.json
-
-Fit the N-body light curve to the folded, binned TESS data.
-R1: data + best fit + residuals.
-R2: what goes wrong with (a) no limb darkening, (b) a coarse Euler integrator.
-Add --synthetic to run on the FAKE practice data.
-"""
 from _common import *
 import numpy as np
 import matplotlib.pyplot as plt
@@ -15,7 +7,6 @@ from src.fitting import fit_transit, model_flux, chi2_red, derived
 from src.nbody import euler
 from src.lightcurve import transit_duration
 from src.plotting import setup_style, save
-
 
 def main():
     args = parse_args("Fit the simulation to the data", synthetic=True)
@@ -29,7 +20,6 @@ def main():
     pc, pm, ps, pn = bin_curve(ph, f, P, C.BIN_MINUTES)
     print(f"{len(pc)} bins; fitting (this takes a minute or two)...")
 
-    # ---- choose the bins used in the fit (window around the transit) ----
     win = np.ones(len(pc), bool)
     half = None
     if C.FIT_WINDOW_HALF_WIDTHS:
@@ -38,11 +28,9 @@ def main():
         print(f"fit window: +/- {half * 24:.2f} h around mid-transit -> {win.sum()} of {len(pc)} bins used")
     fp, fm, fs = pc[win], pm[win], ps[win]
 
-    # 1) fit with the generic limb-darkening values from config.py
     fit_fixed = fit_transit(fp, fm, fs, T, steps=C.FIT_STEPS_PER_ORBIT, baseline=C.FIT_BASELINE)
     print(f"  fixed limb darkening (u1={T['u1']}, u2={T['u2']}): reduced chi-squared = {fit_fixed['chi2_red']:.2f}")
     fit = fit_fixed
-    # 2) optionally fit limb darkening too (starting from the fit above)
     if C.FIT_LIMB_DARKENING:
         print("fitting again with limb darkening free...")
         fit = fit_transit(fp, fm, fs, T, steps=C.FIT_STEPS_PER_ORBIT, free_ld=True, baseline=C.FIT_BASELINE,
@@ -60,8 +48,6 @@ def main():
     kw = fit["kw"]
 
     def model_every_bin(steps=C.FIT_STEPS_PER_ORBIT, **extra):
-        """Best-fit model at EVERY bin. The fitted baseline parabola is only trusted inside the
-        fit window, so outside it the baseline is held at its value at the window edge."""
         if not fit["free_baseline"]:
             return model_flux(p, T, pc, steps, **kw, **extra)
         b0, b2 = fit["baseline"]
@@ -83,7 +69,6 @@ def main():
     print(f"  residual rms in window = {rms_ppm:.0f} ppm = {100 * rms_ppm * 1e-6 / depth:.2f}% of the transit depth")
     print(f"  a/Rs = {d['a_over_rs']:.3f}   T14 = {d['t14_hours']:.3f} h")
 
-    # ---- R2: variants evaluated at the best-fit parameters (fit window bins) ----
     m_nold = model_flux(p, T, fp, C.FIT_STEPS_PER_ORBIT, u=(0.0, 0.0), **kw)
     m_euler = model_flux(p, T, fp, C.EULER_COARSE_STEPS, method=euler, **kw)
     variants = {"Best fit (leapfrog, limb darkening " + ("fitted)" if fit["free_ld"] else "fixed)"): chi_win,
@@ -132,7 +117,6 @@ def main():
         baseline=dict(fitted=fit["free_baseline"], b0=fit["baseline"][0], b2=fit["baseline"][1]),
         limb_darkening=dict(fitted=fit["free_ld"], u1=u1, u2=u2, chi2_red_fixed_generic=fit_fixed["chi2_red"]),
         variants_chi2_red=variants, meta=meta))
-
 
 if __name__ == "__main__":
     main()

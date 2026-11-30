@@ -1,14 +1,3 @@
-"""
-01_energy_tests.py  ->  figures E1, E2 and results/energy_results.json
-
-E1: relative energy error vs time for Euler, Leapfrog, RK4 (log axis).
-E2: worst energy error vs step size dt (log-log); slopes should be about
-    1 (Euler), 2 (Leapfrog), 4 (RK4).
-Also checks angular momentum conservation.
-The test orbit is slightly eccentric (speed = TEST_VFAC x circular speed), because a
-perfectly circular orbit hides most integrator errors. dt is quoted as a fraction of
-the circular period P.
-"""
 from _common import *
 import numpy as np
 import matplotlib.pyplot as plt
@@ -18,17 +7,14 @@ from src.plotting import setup_style, save
 
 STYLE = {"Euler": ("#C92A2A", "-"), "Leapfrog": (C.COL_SIM, "-"), "RK4": (C.COL_DATA, "-")}
 
-
 def system(target):
     P_yr = target["period_days"] / C.DAY_PER_YEAR
     mp = target["mp_mjup"] * C.MJUP_MSUN
     a = kepler_a(target["ms_msun"] + mp, P_yr)
     return P_yr, make_system(target["ms_msun"], [dict(m=mp, a=a, vfac=C.TEST_VFAC)], 90.0)
 
-
 def rel_err(arr):
     return np.abs(arr / arr[0] - 1)
-
 
 def main():
     args = parse_args("Energy conservation tests")
@@ -37,7 +23,6 @@ def main():
     P, (m, pos, vel) = system(target)
     out = {"target": target["planet"], "period_days": target["period_days"], "time_series": {}, "convergence": {}}
 
-    # ---- E1: error vs time ----
     n = C.ENERGY_ORBITS * C.ENERGY_STEPS_PER_ORBIT
     dt = P / C.ENERGY_STEPS_PER_ORBIT
     fig, ax = plt.subplots(figsize=(9, 6))
@@ -56,7 +41,6 @@ def main():
     ax.grid(alpha=0.25, which="both")
     save(fig, C.FIG / "E1_energy_error_vs_time.png")
 
-    # ---- E2: error vs step size ----
     fig, ax = plt.subplots(figsize=(9, 6))
     for name, f in METHODS.items():
         dts, errs = [], []
@@ -76,7 +60,6 @@ def main():
     ax.grid(alpha=0.25, which="both")
     save(fig, C.FIG / "E2_error_vs_dt.png")
     save_json(C.RES / "energy_results.json", out)
-
 
 if __name__ == "__main__":
     main()

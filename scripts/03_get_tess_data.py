@@ -1,12 +1,3 @@
-"""
-03_get_tess_data.py  ->  data/raw, data/processed, figures D1, D2, D3
-
-Real data:       python 03_get_tess_data.py
-Practice data:   python 03_get_tess_data.py --synthetic     (FAKE data, files are
-                 named *_SYNTHETIC so they can never be mixed up with real data)
-
-D1 raw light curve, D2 flattened light curve, D3 folded + binned light curve.
-"""
 from _common import *
 import numpy as np
 import matplotlib.pyplot as plt
@@ -15,7 +6,6 @@ from src.tess_data import (download_tess, make_synthetic, clean_lightcurve, fold
                            save_csv, save_meta)
 from src.lightcurve import transit_duration
 from src.plotting import setup_style, save
-
 
 def main():
     args = parse_args("Get, clean, fold and bin the light curve", synthetic=True)
@@ -40,7 +30,6 @@ def main():
     ph = fold(tf, P, t0)
     pc, pm, ps, pn = bin_curve(ph, ff, P, C.BIN_MINUTES)
     out_noise = float(np.std(ff[np.abs(ph) > 0.15 * P]))
-    # count the transits that really have data (>= 20 in-transit points), not the time span
     dur = transit_duration(P, T["k"], T["a_over_rs"], T["incl_deg"])
     epoch = np.floor((tf - t0 + P / 2) / P).astype(int)
     _, cnt = np.unique(epoch[np.abs(ph) < dur / 2], return_counts=True)
@@ -67,7 +56,6 @@ def main():
     ax.set_xlabel("Time from mid-transit (hours)"); ax.set_ylabel("Normalised flux")
     ax.set_title(title + " - folded"); ax.legend(frameon=False, loc="lower right")
     save(fig, C.FIG / f"D3_folded_{tag}.png")
-
 
 if __name__ == "__main__":
     main()
