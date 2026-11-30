@@ -15,7 +15,7 @@
   "inner_period_days_fitted": 4.079294295742257,
   "outer_semi_major_axis_au": 0.0806874353630041,
   "n_transits": 101,
-  "ttv_amplitude_minutes": 125.08841621276247,
-  "control_max_abs_minutes": 3.390152414795011e-05,
+  "ttv_amplitude_minutes": 125.08841621278293,
+  "control_max_abs_minutes": 3.390160600247327e-05,
   "energy_error_of_run": 2.33583493169931e-06
 }

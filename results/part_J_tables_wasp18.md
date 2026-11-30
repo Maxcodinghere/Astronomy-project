@@ -26,7 +26,7 @@
 | Transits covered | 224 |
 | Out-of-transit scatter | 0.0006265470879035385 |
 | Mid-transit time T0 (BTJD) | 1354.4574909562443 |
-| Download/processing time (UTC) | 2026-11-29T04:20:07+00:00 |
+| Download/processing time (UTC) | 2026-11-30T01:01:50+00:00 |
 
 ## Integrator tests (test orbit slightly eccentric)
 
