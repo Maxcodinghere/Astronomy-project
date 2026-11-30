@@ -100,5 +100,5 @@ def load_csv(path):
 
 def save_meta(path, **kw):
     kw["saved_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-    with open(path, "w", encoding'utf-8') as fh:
+    with open(path, "w", encoding='utf-8') as fh:
         json.dump(kw, fh, indent=2)

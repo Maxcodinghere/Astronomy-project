@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 import config as C
 from src.tess_data import (download_tess, make_synthetic, clean_lightcurve, fold, bin_curve,
                            save_csv, save_meta)
+from src.lightcurve import transit_duration
 from src.plotting import setup_style, save
 
 
@@ -39,10 +40,15 @@ def main():
     ph = fold(tf, P, t0)
     pc, pm, ps, pn = bin_curve(ph, ff, P, C.BIN_MINUTES)
     out_noise = float(np.std(ff[np.abs(ph) > 0.15 * P]))
+    # count the transits that really have data (>= 20 in-transit points), not the time span
+    dur = transit_duration(P, T["k"], T["a_over_rs"], T["incl_deg"])
+    epoch = np.floor((tf - t0 + P / 2) / P).astype(int)
+    _, cnt = np.unique(epoch[np.abs(ph) < dur / 2], return_counts=True)
+    n_transits = int(np.sum(cnt >= 20))
     save_meta(C.DATA_PROC / f"{tag}_meta.json", target=T["planet"], key=T["key"], synthetic=bool(args.synthetic),
               sectors=sectors, n_points_raw=int(len(t)), n_points_clean=int(len(tf)),
               cadence_minutes=float(np.median(np.diff(t)) * 1440), period_days=P, t0_btjd=t0,
-              n_transits_covered=int(np.ceil((t.max() - t.min()) / P)), out_of_transit_scatter=out_noise,
+              n_transits_covered=n_transits, out_of_transit_scatter=out_noise,
               bin_minutes=C.BIN_MINUTES, flatten_window=C.FLATTEN_WINDOW)
     print(f"{len(t)} raw points, {len(tf)} after cleaning, scatter {out_noise*1e6:.0f} ppm, T0 = {t0:.5f} BTJD")
 

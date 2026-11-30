@@ -1,0 +1,114 @@
+{
+  "target": "WASP-18 b",
+  "synthetic": false,
+  "n_bins": 272,
+  "n_bins_fit": 79,
+  "bin_minutes": 5.0,
+  "names": [
+    "Rp/Rs",
+    "inclination (deg)",
+    "stellar radius (Rsun)",
+    "T0 shift (days)",
+    "q1 (limb darkening)",
+    "q2 (limb darkening)",
+    "baseline offset b0",
+    "baseline curvature b2"
+  ],
+  "best_fit": [
+    0.097949090182243,
+    82.52892423303447,
+    1.3084764531123632,
+    0.0006912004253480656,
+    0.22879528848044348,
+    0.2825150824040618,
+    0.9996634970138203,
+    0.0002210083019161862
+  ],
+  "sigma": [
+    0.00011316184527753438,
+    0.05722999726457199,
+    0.0014186513443835908,
+    2.4489203354623097e-05,
+    0.014703393439254402,
+    0.030590719325045295,
+    8.308238675087866e-06,
+    1.247883818397054e-05
+  ],
+  "start_values": [
+    0.0977247040906699,
+    82.62949500289706,
+    1.3086930839019288,
+    0.0006796984666847011,
+    0.25,
+    0.3,
+    1.0,
+    0.0
+  ],
+  "chi2_red": 1.187835344353235,
+  "chi2_red_all_bins": 40.545804679243126,
+  "fit_window": {
+    "half_width_hours": 3.259884410337222,
+    "n_bins_used": 79,
+    "rms_ppm": 30.737114152396448,
+    "rms_percent_of_depth": 0.28244769486253574
+  },
+  "derived": {
+    "a_over_rs": 3.3749908050206385,
+    "a_au": 0.020536921955076122,
+    "b": 0.4388354451917853,
+    "k_squared": 0.009594024267529172,
+    "t14_hours": 2.1971128446898707
+  },
+  "archive_values": {
+    "period_days": 0.94145223,
+    "k": 0.1018,
+    "a_over_rs": 3.48,
+    "incl_deg": 83.5,
+    "rs_rsun": 1.319,
+    "k_squared": 0.010363240000000001
+  },
+  "baseline": {
+    "fitted": true,
+    "b0": 0.9996634970138203,
+    "b2": 0.0002210083019161862
+  },
+  "limb_darkening": {
+    "fitted": true,
+    "u1": 0.27026833877261236,
+    "u2": 0.2080571659628591,
+    "chi2_red_fixed_generic": 1.5987870210340616
+  },
+  "variants_chi2_red": {
+    "Best fit (leapfrog, limb darkening fitted)": 1.187835344353235,
+    "No limb darkening": 212.59836726290774,
+    "Euler, 300 steps/orbit": 15420.387507482756,
+    "Generic limb darkening, fixed (u1=0.3, u2=0.2)": 1.5987870210340616
+  },
+  "meta": {
+    "target": "WASP-18 b",
+    "key": "wasp18",
+    "synthetic": false,
+    "sectors": [
+      2,
+      3,
+      29,
+      30,
+      69,
+      96,
+      103,
+      104,
+      105,
+      106
+    ],
+    "n_points_raw": 151222,
+    "n_points_clean": 151222,
+    "cadence_minutes": 2.0000419893767685,
+    "period_days": 0.94145223,
+    "t0_btjd": 1354.4574909562443,
+    "n_transits_covered": 224,
+    "out_of_transit_scatter": 0.0006265470879035385,
+    "bin_minutes": 5.0,
+    "flatten_window": 901,
+    "saved_utc": "2026-11-29T04:20:07+00:00"
+  }
+}

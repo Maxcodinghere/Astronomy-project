@@ -82,7 +82,22 @@ def main():
         w(f"| Transit duration T14 (h) | | {d['t14_hours']:.3f} | |")
         w(f"| Impact parameter b | | {d['b']:.3f} | |")
         w(f"| T0 shift (days) | | {b[3]:.5f} ± {s[3]:.5f} | |")
-        w(f"| Reduced chi-squared | | {f['chi2_red']:.2f} | |")
+        ld = f.get("limb_darkening")
+        if ld:
+            w(f"| Limb darkening u1 ({'fitted' if ld['fitted'] else 'fixed'}) | {T['u1']} | {ld['u1']:.3f} | |")
+            w(f"| Limb darkening u2 ({'fitted' if ld['fitted'] else 'fixed'}) | {T['u2']} | {ld['u2']:.3f} | |")
+        bl = f.get("baseline")
+        if bl and bl.get("fitted"):
+            w(f"| Baseline offset b0 (ppm from 1) | 1 | {1e6 * (bl['b0'] - 1):+.0f} | |")
+            w(f"| Baseline curvature b2 | 0 | {bl['b2']:.2e} | |")
+        fw = f.get("fit_window", {})
+        lab = "Reduced chi-squared (fit window)" if fw.get("half_width_hours") else "Reduced chi-squared"
+        w(f"| {lab} | | {f['chi2_red']:.2f} | |")
+        if fw.get("half_width_hours"):
+            w(f"| Fit window (hours either side of mid-transit) | | {fw['half_width_hours']:.2f} ({fw['n_bins_used']} of {f['n_bins']} bins) | |")
+            w(f"| Reduced chi-squared (all bins, same model) | | {f['chi2_red_all_bins']:.2f} | |")
+        if fw.get("rms_ppm") is not None:
+            w(f"| Residual rms in fit window (ppm; % of depth) | | {fw['rms_ppm']:.0f} ({fw['rms_percent_of_depth']:.2f}%) | |")
         w("\n| Model variant | Reduced chi-squared |\n|---|---|")
         for k_, v_ in f["variants_chi2_red"].items():
             w(f"| {k_} | {v_:.2f} |")

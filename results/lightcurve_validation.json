@@ -1,0 +1,13 @@
+{
+  "target": "WASP-18 b",
+  "k": 0.1018,
+  "a_over_rs_from_kepler": 3.3480636829721337,
+  "incl_deg": 83.5,
+  "impact_parameter": 0.3790115688120599,
+  "t14_hours_formula": 2.274497974531975,
+  "depth_no_limb_darkening": 0.0103685598083465,
+  "k_squared": 0.010363240000000001,
+  "depth_with_limb_darkening": 0.011665179150429639,
+  "max_abs_diff_vs_analytic": 5.701837489158201e-06,
+  "t14_hours_from_simulation": 2.259485352000004
+}

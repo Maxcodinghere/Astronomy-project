@@ -12,8 +12,6 @@ venv/
 Thumbs.db
 
 # Generated outputs: anyone can recreate these by running the code
-figures/*
-results/*
 poster/*
 data/raw/*
 data/processed/*

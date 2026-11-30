@@ -31,11 +31,11 @@ TARGETS = {
     "wasp18": dict(
         search_name="WASP-18", planet="WASP-18 b",
         period_days=0.94145223,   # orbital period
-        k=0.0970,                 # Rp / Rs
-        a_over_rs=3.5,            # semi-major axis / stellar radius
-        incl_deg=84.5,            # orbital inclination
-        ms_msun=1.24, rs_rsun=1.23,   # star mass, radius
-        mp_mjup=10.4, rp_rjup=1.24,   # planet mass, radius
+        k=0.1018,                 # Rp / Rs
+        a_over_rs=3.48,            # semi-major axis / stellar radius
+        incl_deg=83.5,            # orbital inclination
+        ms_msun=1.294, rs_rsun=1.319,   # star mass, radius
+        mp_mjup=10.2, rp_rjup=1.240,   # planet mass, radius
         u1=0.30, u2=0.20,         # quadratic limb darkening (generic TESS-band guess)
     ),
     "wasp121": dict(
@@ -65,7 +65,9 @@ def get_target(key=None):
 FIT_STEPS_PER_ORBIT = 2000      # leapfrog steps per orbit while fitting
 BIN_MINUTES = 5.0               # bin width of the folded TESS data
 FLATTEN_WINDOW = 901            # must be odd; 901 x 2 min = 30 h
-FIT_LIMB_DARKENING = False      # True = also fit u1, u2 (more freedom)
+FIT_LIMB_DARKENING = True      # True = also fit u1, u2 (more freedom)
+FIT_WINDOW_HALF_WIDTHS = 1.5
+FIT_BASELINE = True
 
 # energy tests (script 01)
 TEST_VFAC = 0.9                 # test orbit speed / circular speed (0.9 -> eccentricity ~0.19)
